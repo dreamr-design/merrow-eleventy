@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: "The Avenue Letter | Merrow & Lisle Private Real Estate"
+description: "Notes from the six principals of Merrow & Lisle on private treaty sales, pricing, estates, waterfront houses and the Gold Coast market, written from Greenwich Avenue."
+pagination:
+  data: collections.post
+  size: 6
+  reverse: true
+permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="kicker">Journal</p>
+          <h1>The Avenue Letter, <span class="accent">from six principals.</span></h1>
+        </div>
+        <p class="lead">Notes on selling, buying and keeping remarkable houses on the Gold Coast, written at our desks on Greenwich Avenue and Church Lane. One letter every six weeks or so, never a market forecast.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="letters-title">
+      <div class="container">
+        <h2 id="letters-title" class="sr-only">Latest letters</h2>
+        <div class="post-list">
+          {% for post in pagination.items %}
+            <article class="post-card">
+              <figure class="post-card-photo">
+                <img src="{{ ('/assets/' + post.data.cover) | url }}" width="1200" height="800" loading="lazy" alt="{{ post.data.alt }}">
+                <span class="plate">Letter</span>
+              </figure>
+              <div class="post-card-body">
+                <p class="dossier-place">From Greenwich Avenue</p>
+                <h3><a href="{{ post.url | url }}">{{ post.data.title }}</a></h3>
+                <p class="post-card-excerpt">{{ post.data.description }}</p>
+                <p class="post-card-by"><span>Merrow &amp; Lisle</span><span class="post-date">{{ post.date | postDate }}</span></p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <nav class="pagination" aria-label="Blog pages">
+          {% if pagination.href.previous %}<a class="pagination-step" href="{{ pagination.href.previous | url }}">&larr; Newer letters</a>{% endif %}
+          {% if pagination.href.next %}<a class="pagination-step pagination-older" href="{{ pagination.href.next | url }}">Older letters &rarr;</a>{% endif %}
+        </nav>
+      </div>
+    </section>
+  </main>
